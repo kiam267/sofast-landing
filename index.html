@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sofast - From China to Your Door</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #0ea5e9, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-grid-slate-100 {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='%23e2e8f0'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e");
+    }
+
+    /* Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FAQ Accordion */
+    .faq-answer {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.4s ease-in-out;
+    }
+
+    .faq-answer.open {
+      max-height: 200px;
+      /* Adjust if answers are longer */
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease-out;
+    }
+
+    .faq-question.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-white/70 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-3xl font-bold gradient-text">Sofast</a>
+      <a href="#process"
+        class="bg-sky-500 text-white font-semibold py-2 px-6 rounded-full shadow-lg shadow-sky-500/20 hover:bg-sky-600 transition-all duration-300 transform hover:scale-105 hover:-translate-y-0.5 active:scale-95">
+        অর্ডার করুন
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative bg-white pt-24 pb-32 md:pt-32 md:pb-40 overflow-hidden">
+      <div class="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+      <div class="container mx-auto px-6 text-center relative z-10">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight tracking-tight reveal">
+          From China to Your Door — <br class="hidden md:block" /> <span class="gradient-text">Fast, Safe &
+            Smart!</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-slate-600 max-w-3xl mx-auto reveal" style="transition-delay: 0.2s;">
+          সোর্সিং থেকে ডেলিভারি, সবকিছু এক প্ল্যাটফর্মে। Sofast আপনার সাপ্লাই চেইন পার্টনার।
+        </p>
+        <div class="mt-12 reveal" style="transition-delay: 0.4s;">
+          <a href="#process"
+            class="bg-sky-500 text-white font-bold py-4 px-10 rounded-full shadow-lg shadow-sky-500/30 hover:bg-sky-600 transition-all duration-300 text-lg transform hover:scale-105 hover:shadow-2xl hover:shadow-sky-500/40 active:scale-95">
+            এখনই অর্ডার করুন
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-20 md:py-28 bg-slate-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-20">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 reveal">আমাদের কার্য প্রক্রিয়া</h2>
+          <p class="mt-4 text-lg text-slate-600 reveal" style="transition-delay: 0.1s;">মাত্র ৫টি সহজ ধাপে আপনার পণ্য
+            হাতে পান</p>
+          <div class="mt-4 w-24 h-1.5 bg-sky-500 mx-auto rounded-full reveal" style="transition-delay: 0.2s;"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-20 gap-x-8 pt-8">
+          <!-- Step 1 -->
+          <div
+            class="relative flex flex-col items-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 reveal">
+            <div
+              class="absolute -top-6 bg-sky-500 text-white w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl border-4 border-slate-50 shadow-md">
+              1</div>
+            <div class="mt-10 p-4 bg-sky-100/50 rounded-full text-sky-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-10 h-10">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-800 text-center">Choose Your Product</h3>
+            <p class="mt-2 text-slate-600 text-center leading-relaxed">আপনি যেই পণ্য আনতে চান, তার লিংক বা ছবি আমাদের
+              পাঠান। আমরা সরাসরি চায়না ফ্যাক্টরি থেকে দাম ও কোয়ালিটি যাচাই করবো।</p>
+          </div>
+          <!-- Step 2 -->
+          <div
+            class="relative flex flex-col items-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 reveal"
+            style="transition-delay: 0.1s;">
+            <div
+              class="absolute -top-6 bg-sky-500 text-white w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl border-4 border-slate-50 shadow-md">
+              2</div>
+            <div class="mt-10 p-4 bg-sky-100/50 rounded-full text-sky-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-10 h-10">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 0 1 9 9v.375M10.125 2.25A3.375 3.375 0 0 1 13.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 0 1 3.375 3.375M9 15l2.25 2.25L15 12" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-800 text-center">Get a Quotation & Confirmation</h3>
+            <p class="mt-2 text-slate-600 text-center leading-relaxed">আমরা আপনাকে শিপিং খরচ ও ভ্যাট সহ একটা পণ্যের মোট
+              দাম এবং আনুমানিক ডেলিভারি সময় জানিয়ে দিবো। আমাদের পলিসি অনুযায়ী Pre Order পণ্যের দামের ৬০% অগ্রিম পেমেন্ট
+              করে আপনি সম্মতি দিলে অর্ডার কনফার্ম হয়।</p>
+          </div>
+          <!-- Step 3 -->
+          <div
+            class="relative flex flex-col items-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 reveal"
+            style="transition-delay: 0.2s;">
+            <div
+              class="absolute -top-6 bg-sky-500 text-white w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl border-4 border-slate-50 shadow-md">
+              3</div>
+            <div class="mt-10 p-4 bg-sky-100/50 rounded-full text-sky-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-10 h-10">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-800 text-center">Factory Collection & Shipment</h3>
+            <p class="mt-2 text-slate-600 text-center leading-relaxed">আমাদের টিম ফ্যাক্টরি থেকে পণ্য সংগ্রহ করে
+              নিরাপদভাবে বাংলাদেশে পাঠায়। আপনি চাইলে ট্র্যাকিং আপডেটও পাবেন।</p>
+          </div>
+          <!-- Step 4 -->
+          <div
+            class="relative flex flex-col items-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 reveal"
+            style="transition-delay: 0.3s;">
+            <div
+              class="absolute -top-6 bg-sky-500 text-white w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl border-4 border-slate-50 shadow-md">
+              4</div>
+            <div class="mt-10 p-4 bg-sky-100/50 rounded-full text-sky-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-10 h-10">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286Zm0 13.036h.008v.016h-.008v-.016Z" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-800 text-center">Customs & VAT Clearance</h3>
+            <p class="mt-2 text-slate-600 text-center leading-relaxed">আমরা আপনার হয়ে সব কাস্টমস, ট্যাক্স ও ভ্যাট
+              প্রক্রিয়া সম্পন্ন করি। তাই আপনাকে কোনো ঝামেলা নিতে হবে না। যেহেতু পণ্যের দামের ভিতরে কাস্টমস, ট্যাক্স ও
+              ভ্যাট অন্তর্ভুক্ত তাই আপনাকে অতিরিক্ত কোনো টাকা পরিশোধ করতে হবে না।</p>
+          </div>
+          <!-- Step 5 -->
+          <div
+            class="relative flex flex-col items-center p-8 bg-white rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 border border-slate-100 reveal"
+            style="transition-delay: 0.4s;">
+            <div
+              class="absolute -top-6 bg-sky-500 text-white w-14 h-14 rounded-full flex items-center justify-center font-bold text-2xl border-4 border-slate-50 shadow-md">
+              5</div>
+            <div class="mt-10 p-4 bg-sky-100/50 rounded-full text-sky-500">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="w-10 h-10">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+              </svg>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-800 text-center">Home Delivery</h3>
+            <p class="mt-2 text-slate-600 text-center leading-relaxed">সবশেষে পণ্যটি নিরাপদে আপনার হাতে পৌঁছে দেওয়া হয় —
+              এক্ষেত্রে ঢাকা হতে আপনার ঠিকানায় কুরিয়ার খরচ আপনাকে বহন করতে হবে। চায়না থেকে মাত্র ১৪-১৮ দিনে!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 md:py-28 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 reveal">সাধারণ জিজ্ঞাসা</h2>
+          <p class="mt-4 text-lg text-slate-600 reveal" style="transition-delay: 0.1s;">আপনার মনে থাকা প্রশ্নগুলোর উত্তর
+          </p>
+          <div class="mt-4 w-24 h-1.5 bg-sky-500 mx-auto rounded-full reveal" style="transition-delay: 0.2s;"></div>
+        </div>
+        <div class="max-w-3xl mx-auto reveal">
+          <!-- FAQ Item 1 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question open w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>আমি কিভাবে অর্ডার করবো?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">আপনার পছন্দের প্রোডাক্টের স্ক্রিনশট বা ছবি ইনবক্সে
+                পাঠান। আমাদের টিম পণ্যের দাম এবং পেমেন্ট প্রসেস জানিয়ে দেবে।</p>
+            </section>
+          </div>
+          <!-- FAQ Item 2 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>ডেলিভারি সময় কত লাগে?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">প্রি-অর্ডার পণ্য: ১৩–১৫ দিন (China To Dhaka)</p>
+            </section>
+          </div>
+          <!-- FAQ Item 3 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>পেমেন্ট কিভাবে করবো?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">আমরা বিকাশ / নগদ / রকেট, ব্যাংক ট্রান্সফার, ক্যাশ অন
+                ডেলিভারি (যেখানে প্রযোজ্য) গ্রহণ করি।</p>
+            </section>
+          </div>
+          <!-- FAQ Item 4 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>প্রোডাক্ট ভুল বা ড্যামেজ এলে কী হবে?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">চিন্তা নেই 😊 ডেলিভারির সময় কোনো সমস্যা হলে রিফান্ড বা
+                রিপ্লেসমেন্ট দেওয়া হয় (প্রমাণসহ জানাতে হবে)।</p>
+            </section>
+          </div>
+          <!-- FAQ Item 5 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>Sample Order দেওয়া যাবে?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">হ্যাঁ, আপনি প্রথমে Sample Order দিতে পারেন। এতে
+                কোয়ালিটি যাচাই করা সহজ হয়।</p>
+            </section>
+          </div>
+          <!-- FAQ Item 6 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>আমি কি হোলসেল অর্ডার দিতে পারবো?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">অবশ্যই, আমরা হোলসেল ও কর্পোরেট অর্ডার গ্রহণ করি।
+                ইনবক্সে বিস্তারিত জানান।</p>
+            </section>
+          </div>
+          <!-- FAQ Item 7 -->
+          <div class="faq-item border-b border-slate-200 py-1">
+            <header
+              class="faq-question w-full flex justify-between items-center text-left text-lg font-medium text-slate-800 cursor-pointer py-5">
+              <span>প্রি-অর্ডার মানে কী?</span>
+              <div class="faq-chevron">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-5 h-5 text-sky-500">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+              </div>
+            </header>
+            <section class="faq-answer">
+              <p class="pb-5 text-slate-600 leading-relaxed pr-8">প্রি-অর্ডার মানে হচ্ছে পণ্যটি আমাদের স্টকে নেই — আমরা
+                চীনের ফ্যাক্টরি থেকে অর্ডার করে আনব। এজন্য ৫০%-৭০% অগ্রিম পেমেন্ট লাগে।</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 bg-slate-50">
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 reveal">আমাদের সম্পর্কে</h2>
+          <p class="mt-4 text-lg text-slate-600 reveal" style="transition-delay: 0.1s;">কেন Sofast সেরা?</p>
+          <div class="mt-4 w-24 h-1.5 bg-sky-500 mx-auto rounded-full reveal" style="transition-delay: 0.2s;"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 reveal">
+            <h3 class="text-2xl font-semibold text-slate-800 mb-4">Who We Are</h3>
+            <p class="text-slate-600 leading-relaxed">
+              Sofast একটি নির্ভরযোগ্য চায়না সোসিং ও শিপিং সার্ভিস। আমরা ফ্যাক্টরি থেকে সংগ্রহ করে, কাস্টমস-ভ্যাট ক্লিয়ার
+              করে,পণ্য পৌঁছে দিই আপনার বাসায়।
+            </p>
+          </div>
+          <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 reveal"
+            style="transition-delay: 0.2s;">
+            <h3 class="text-2xl font-semibold text-slate-800 mb-4">Our Mission</h3>
+            <p class="text-slate-600 leading-relaxed">
+              বাংলাদেশের উদ্যোক্তাদের জন্য চায়না থেকে পণ্য আমদানি সহজ, দ্রুত ও ঝামেলামুক্ত করা — এটাই আমাদের লক্ষ্য।
+            </p>
+          </div>
+          <div
+            class="bg-gradient-to-br from-sky-500 to-blue-600 text-white p-8 rounded-2xl shadow-lg shadow-sky-500/30 reveal"
+            style="transition-delay: 0.4s;">
+            <h3 class="text-2xl font-semibold mb-4">Our Promise</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-6 h-6 text-green-300 mr-3 flex-shrink-0 mt-1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span>সরাসরি ফ্যাক্টরি থেকে কেয়ালিটিফুল পণ্য</span>
+              </li>
+              <li class="flex items-start">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-6 h-6 text-green-300 mr-3 flex-shrink-0 mt-1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span>নিরাপদ পেমেন্ট ও ট্র্যাকিং সিস্টেম</span>
+              </li>
+              <li class="flex items-start">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-6 h-6 text-green-300 mr-3 flex-shrink-0 mt-1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span>সম্পূর্ণ কাস্টমস ও ভ্যাট হ্যান্ডলিং</span>
+              </li>
+              <li class="flex items-start">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="w-6 h-6 text-green-300 mr-3 flex-shrink-0 mt-1">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                </svg>
+                <span>সময়মতো ডেলিভারি (১৪ দিনের মধ্যে)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400">
+    <div class="container mx-auto px-6 py-12 text-center">
+      <a href="#" class="text-3xl font-bold gradient-text">
+        Sofast
+      </a>
+      <p class="mt-4 max-w-md mx-auto">
+        From China to Your Door — Fast, Safe & Smart!
+      </p>
+      <div class="mt-8 border-t border-slate-800 pt-8">
+        <p class="text-slate-500 text-sm">
+          &copy; 2025 Sofast. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Scroll Animations
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+
+      // FAQ Accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+
+      // Function to close all items
+      const closeAllFaqs = () => {
+        faqItems.forEach(item => {
+          item.querySelector('.faq-answer').classList.remove('open');
+          item.querySelector('.faq-question').classList.remove('open');
+        });
+      };
+
+      faqItems.forEach((item, index) => {
+        const header = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+
+        // Initially open the first item
+        if (index === 0) {
+          closeAllFaqs();
+          answer.classList.add('open');
+          header.classList.add('open');
+        }
+
+        header.addEventListener('click', () => {
+          const wasOpen = answer.classList.contains('open');
+          closeAllFaqs();
+          if (!wasOpen) {
+            answer.classList.add('open');
+            header.classList.add('open');
+          }
+        });
+      });
+    });
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
